@@ -16,12 +16,12 @@ void drawFilledMidPoitnCircle(int x, int y, int radius, int color){
     for(int cy=-radius; cy<=radius; cy++)
     for(int cx=-radius; cx<=radius; cx++)
         if(cx*cx+cy*cy <= radius*radius)
-            LCD_SetPixelFromPalette(x + cx, y + cy, color);
+            LCD_SetPixelFromPalette(x + cx, y + cy, static_cast<LCD_Palette>(color));
 }
 
 void drawBox(int x, int y, int size, uint8_t color){
     if(size <= 1){
-        LCD_SetPixelFromPalette(x, y, color);
+        LCD_SetPixelFromPalette(x, y, static_cast<LCD_Palette>(color));
         return;
     }
     int minX = 0;
@@ -45,7 +45,7 @@ void drawBox(int x, int y, int size, uint8_t color){
 
     while(cX <= maxX){
         while(cY <= maxY){
-            LCD_SetPixelFromPalette(cX, cY, color);
+            LCD_SetPixelFromPalette(cX, cY, static_cast<LCD_Palette>(color));
             cY++;
         }
         cY = minY;
